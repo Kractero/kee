@@ -6,6 +6,7 @@ export interface Clause {
 }
 
 export interface Card {
+	population: any
 	id: number;
 	season: number;
 	name: string;

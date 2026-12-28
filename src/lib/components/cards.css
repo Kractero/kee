@@ -1423,7 +1423,7 @@ a:hover .minicard { box-shadow:0 2px 4px #999;}
     content: "";
     width: 12px;
     height: 12px;
-    background: url(/images/issues_editor_bg.png) center / contain no-repeat;
+    background: url(https://www.nationstates.net/images/issues_editor_bg.png) center / contain no-repeat;
 }
 
 .s5-card > .main > .badges > .badge > .class_status {
