@@ -52,7 +52,7 @@
 					<section class="flag-wrapper">
 						<div
 							class="flag"
-							style={`background-image: url(https://www.nationstates.net/images/cards/s5/uploads/${card.flag})`}
+							style={`background-image: url(https://www.nationstates.net/images/cards/s5/${card.flag})`}
 						>
 							<div class="deckcard-info">
 								<div class="deckcard-info-content">
