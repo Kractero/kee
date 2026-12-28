@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { PUBLIC_API_URL } from '$env/static/public'
 	import { onMount } from 'svelte'
+	import { PUBLIC_API_URL } from '$env/static/public'
 	import Head from '$lib/components/Head.svelte'
 	import Pagination from '$lib/components/Pagination.svelte'
 	import S1S2Card from '$lib/components/S1S2Card.svelte'
 	import S3Card from '$lib/components/S3Card.svelte'
 	import S4Card from '$lib/components/S4Card.svelte'
+	import S5Card from '$lib/components/S5Card.svelte'
 	import Button from '$lib/components/ui/button/button.svelte'
 	import * as Popover from '$lib/components/ui/popover'
 	import { loadCards } from '$lib/helpers/processQuery'
@@ -88,8 +89,10 @@
 						<S1S2Card {season} {card} {ua} />
 					{:else if season === 3}
 						<S3Card {card} {ua} />
-					{:else}
+					{:else if season === 4}
 						<S4Card {card} {ua} />
+					{:else}
+						<S5Card {card} {ua} />
 					{/if}
 				{/each}
 			</div>

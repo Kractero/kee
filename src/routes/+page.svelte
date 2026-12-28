@@ -23,7 +23,7 @@
 	}
 
 	let clauses: Array<Clause> = $state([emptyClause])
-	let selectValue = $state('S4')
+	let selectValue = $state('S5')
 	let queryWhereValue = $state('id, name')
 	let ua: string = $state('')
 	let decks: string = $state('')
@@ -59,7 +59,7 @@
 			value={queryWhereValue === 'id, name' ? 'min' : queryWhereValue}
 		/>
 		<p>FROM</p>
-		<GenericSelect bind:bindValue={selectValue} optionsIterable={['S1', 'S2', 'S3', 'S4']} />
+		<GenericSelect bind:bindValue={selectValue} optionsIterable={['S1', 'S2', 'S3', 'S4', 'S5']} />
 		<input type="hidden" name="from" value={selectValue} />
 	</div>
 

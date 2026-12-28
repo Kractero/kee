@@ -18,7 +18,7 @@ export async function loadCards(url: URL) {
 		trophyPercentage: ''
 	};
 
-	const selectValue = url.searchParams.get('from') || 'S4';
+	const selectValue = url.searchParams.get('from') || 'S5';
 	const season = Number(selectValue[1]);
 	const queryWhereValue =
 		url.searchParams.has('select') && url.searchParams.get('select') === 'min'
