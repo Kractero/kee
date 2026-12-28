@@ -37,6 +37,7 @@ export const flags = [
     "Bonaire",
     "Bosnia_and_Herzegovina",
     "Botswana",
+    "Bougainville",
     "Brazil",
     "British_Antarctic_Territory",
     "British_Indian_Ocean_Territory",
