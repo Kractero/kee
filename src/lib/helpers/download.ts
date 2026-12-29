@@ -1,27 +1,22 @@
-import type { Card } from "$lib/types";
+export function downloadCards(cards: any[], format: string, season: number, ua: string) {
+    let out = ''
 
-export function downloadCSV(jsonData: Card[], filename: string) {
-  const headers = Object.keys(jsonData[0]);
-  const csvRows = [];
-  csvRows.push(headers.join(","));
-  jsonData.forEach((row) => {
-    const values = headers.map((header) => {
-      let value = row[header as keyof Card];
-      if (typeof value === "object") {
-        value = JSON.stringify(value);
-      }
-      const escapedValue = String(value).replace(/"/g, '""');
-      return `"${escapedValue}"`;
-    });
-    csvRows.push(values.join(","));
-  });
-  const blob = new Blob([csvRows.join('\n')], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.setAttribute("href", url);
-  link.setAttribute("download", filename);
-  link.style.visibility = "hidden";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+    if (format === 'txt') {
+        out = cards.map(c => `${c.id},${season}`).join('\n')
+    } else if (format === 'csv') {
+        const keys = Object.keys(cards[0] ?? {})
+        const cell = (v: unknown) =>
+            `"${(typeof v === 'object' ? JSON.stringify(v) : String(v)).replace(/"/g, '""')}"`
+        out = [keys.join(','), ...cards.map(c => keys.map(k => cell(c[k])).join(','))].join('\n')
+    } else {
+        out = cards
+            .map(c => `<p><a target="_blank" href="https://www.nationstates.net/page=deck/card=${c.id}/season=${season}?generated_by=Queries__author_main_nation_Kractero__usedBy_${encodeURIComponent(ua)}">S${season} ${c.id}</a></p>`)
+            .join('\n')
+    }
+
+    const a = document.createElement('a')
+    a.href = URL.createObjectURL(new Blob([out], { type: format === 'html' ? 'text/html' : 'text/plain' }))
+    a.download = `query.${format}`
+    a.click()
+    URL.revokeObjectURL(a.href)
 }

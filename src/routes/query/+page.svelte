@@ -9,6 +9,7 @@
 	import S5Card from '$lib/components/S5Card.svelte'
 	import Button from '$lib/components/ui/button/button.svelte'
 	import * as Popover from '$lib/components/ui/popover'
+	import { downloadCards } from '$lib/helpers/download'
 	import { loadCards } from '$lib/helpers/processQuery'
 	import type { Card } from '$lib/types'
 
@@ -74,9 +75,13 @@
 				<Popover.Content
 					class="flex flex-col w-min border-none gap-4 -mt-0 bg-secondary-foreground"
 				>
-					<Button href={downloadUrl('html')}>Sheet</Button>
-					<Button href={downloadUrl('txt')}>IDs txt</Button>
-					<Button href={downloadUrl('csv')}>CSV</Button>
+					{#each [['html', 'Sheet'], ['txt', 'IDs txt'], ['csv', 'CSV']] as [format, label]}
+						{#if checkingClient}
+							<Button onclick={() => downloadCards(cards, format, season, ua)}>{label}</Button>
+						{:else}
+							<Button href={downloadUrl(format)}>{label}</Button>
+						{/if}
+					{/each}
 				</Popover.Content>
 			</Popover.Root>
 		</div>
