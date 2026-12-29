@@ -26,7 +26,7 @@
 <a
 	href={url
 		? url
-		: `https://www.nationstates.net/page=deck/card=${card.id}/season=4?generated_by=Queries__author_main_nation_Kractero__usedBy_${ua}`}
+		: `https://www.nationstates.net/page=deck/card=${card.id}/season=5?generated_by=Queries__author_main_nation_Kractero__usedBy_${ua}`}
 	target="_blank"
 	rel="noopener noreferrer"
 >

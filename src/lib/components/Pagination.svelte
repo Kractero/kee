@@ -24,7 +24,7 @@
 	}
 </script>
 
-<Pagination.Root count={total} perPage={25} onPageChange={handlePageChange}>
+<Pagination.Root page={currentPage} count={total} perPage={25} onPageChange={handlePageChange}>
 	{#snippet children({ pages, currentPage })}
 		<Pagination.Content>
 			<Pagination.Item>
